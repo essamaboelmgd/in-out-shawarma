@@ -2,15 +2,10 @@ import { useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Search, SearchX } from 'lucide-react'
 import { CATEGORIES, PRODUCTS } from '../data/menu'
-import type { CategoryId, Product } from '../types'
+import type { CategoryId } from '../types'
+import { productMatches } from '../lib/search'
 import { useProductSheet } from '../hooks/useProductSheet'
 import { ProductRow } from '../components/ProductCard'
-
-function matches(product: Product, query: string): boolean {
-  if (!query) return true
-  const haystack = `${product.name} ${product.description}`.toLowerCase()
-  return haystack.includes(query.toLowerCase())
-}
 
 function isCategoryId(value: string | null): value is CategoryId {
   return CATEGORIES.some((c) => c.id === value)
@@ -38,7 +33,7 @@ export function MenuPage() {
   }
 
   const sections = CATEGORIES.filter((c) => !activeCat || c.id === activeCat)
-    .map((c) => ({ category: c, products: PRODUCTS.filter((p) => p.categoryId === c.id && matches(p, query)) }))
+    .map((c) => ({ category: c, products: PRODUCTS.filter((p) => p.categoryId === c.id && productMatches(p, query, c.name)) }))
     .filter((s) => s.products.length > 0)
 
   return (
