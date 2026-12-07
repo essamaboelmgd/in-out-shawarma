@@ -19,7 +19,18 @@
   gap: var(--space-4);
 }
 
-.hero-block__photo {
+.hero-block__intro,
+.hero-block__bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Wide-screen extras: the cover banner, the lead line, the status copy in the bar and the order button. */
+.hero-block__cover,
+.hero-block__lead,
+.hero-block__bar-status,
+.hero-block__cta {
   display: none;
 }
 
@@ -728,43 +739,98 @@
     padding-top: var(--space-6);
   }
 
+  /* Design B: the restaurant's cover as a banner, an order bar overlapping its bottom edge, then the headline. */
   .hero-block {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    align-items: center;
-    gap: var(--space-8);
+    display: block;
     margin: 0;
-    padding: 48px;
-    border-radius: 40px;
-    overflow: hidden;
+    padding: 0;
+    background: none;
+    border-radius: 0;
   }
 
-  .hero-block__content {
-    gap: var(--space-5);
+  .hero-block__cover {
+    display: block;
   }
 
-  .hero-block__top .logo {
-    display: none;
-  }
-
-  .hero-block__title {
-    font-size: clamp(2.3rem, 1rem + 2.8vw, 3.6rem);
-  }
-
-  .hero-block .search,
-  .hero-block .segmented {
-    max-width: 520px;
-  }
-
-  .hero-block__photo {
+  .hero-block__cover img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 8 / 3;
     object-fit: cover;
-    border-radius: 36px;
-    box-shadow: 0 24px 50px rgb(20 20 20 / 0.25);
-    transform: rotate(-3deg);
+    border-radius: var(--radius-xl);
+    background: var(--color-ink);
+  }
+
+  .hero-block__content {
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .hero-block__top,
+  .hero-block__break {
+    display: none;
+  }
+
+  .hero-block__bar {
+    order: -1;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    width: min(1040px, calc(100% - 64px));
+    margin-top: -56px;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: 28px;
+    background: var(--color-surface);
+    box-shadow: 0 16px 40px rgb(90 64 26 / 0.14);
+  }
+
+  .hero-block .search {
+    order: 3;
+    flex: 1;
+    min-width: 0;
+    background: var(--color-surface-soft);
+  }
+
+  .hero-block .segmented {
+    order: 2;
+    flex-shrink: 0;
+    background: var(--color-surface-soft);
+  }
+
+  .hero-block .segmented__option {
+    padding: 0 var(--space-4);
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .hero-block .segmented .segmented__option.is-active {
+    color: var(--color-ink);
+  }
+
+  .hero-block__cta {
+    order: 4;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .hero-block__intro {
+    align-items: center;
+    gap: var(--space-2);
+    text-align: center;
+  }
+
+  .hero-block__title {
+    font-size: clamp(1.9rem, 0.9rem + 2vw, 2.6rem);
+    line-height: 1.3;
+  }
+
+  .hero-block__lead {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--text-lg);
   }
 
   .section__head h2,
@@ -856,6 +922,22 @@
 }
 
 @media (min-width: 1024px) {
+  .hero-block__bar-status {
+    order: 1;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .hero-block__bar-status .status-pill {
+    background: none;
+    color: var(--color-green);
+    font-size: var(--text-sm);
+  }
+
+  .hero-block__bar-status .status-pill.is-closed {
+    color: var(--color-red);
+  }
+
   .cart-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);

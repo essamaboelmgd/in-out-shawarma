@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Clock, Search } from 'lucide-react'
+import { ArrowLeft, Clock, Search } from 'lucide-react'
 import { CATEGORIES, FEATURED_PRODUCT_ID, PRODUCTS, getProduct } from '../data/menu'
 import { RESTAURANT } from '../config'
 import { isOpenAt } from '../lib/hours'
@@ -10,7 +10,9 @@ import { useProductSheet } from '../hooks/useProductSheet'
 import { OrderTypeToggle } from '../components/OrderTypeToggle'
 import { ProductCard } from '../components/ProductCard'
 import { Logo } from '../components/Logo'
-import heroImg from '../assets/images/shawarma-wrap.jpg'
+import coverImg from '../assets/images/cover.jpg'
+
+const BLANK_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
 
 export function HomePage() {
   const navigate = useNavigate()
@@ -21,6 +23,13 @@ export function HomePage() {
   const featured = getProduct(FEATURED_PRODUCT_ID)
   const popular = PRODUCTS.filter((p) => p.popular)
 
+  const statusPill = (
+    <span className={`status-pill${isOpen ? '' : ' is-closed'}`}>
+      <Clock size={14} aria-hidden />
+      {isOpen ? `مفتوح · لحد ${RESTAURANT.closeTime}` : `مسكّر · بنفتح ${RESTAURANT.openTime}`}
+    </span>
+  )
+
   const handleSearch = (e: FormEvent) => {
     e.preventDefault()
     const q = query.trim()
@@ -30,33 +39,47 @@ export function HomePage() {
   return (
     <main className="page page--home">
       <section className="hero-block">
+        {/* Wide screens only. Phones get the 1x1 placeholder, so they never download the banner. */}
+        <picture className="hero-block__cover">
+          <source media="(min-width: 768px)" srcSet={coverImg} />
+          <img
+            src={BLANK_PIXEL}
+            alt={`${RESTAURANT.nameAr} — ${RESTAURANT.slogan}، خدمة التوصيل متوفرة`}
+            width={1600}
+            height={600}
+          />
+        </picture>
         <div className="hero-block__content">
           <div className="hero-block__top">
             <Logo size="lg" />
-            <span className={`status-pill${isOpen ? '' : ' is-closed'}`}>
-              <Clock size={14} aria-hidden />
-              {isOpen ? `مفتوح · لحد ${RESTAURANT.closeTime}` : `مسكّر · بنفتح ${RESTAURANT.openTime}`}
-            </span>
+            {statusPill}
           </div>
-          <h1 className="hero-block__title">
-            شاورما على أصولها،
-            <br />
-            بطريقتك إنت.
-          </h1>
-          <form className="search" role="search" onSubmit={handleSearch}>
-            <Search size={20} aria-hidden />
-            <input
-              type="search"
-              aria-label="ابحث في المنيو"
-              placeholder="شو بدك تاكل اليوم؟"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </form>
-          <OrderTypeToggle value={orderType} onChange={setOrderType} />
+          <div className="hero-block__intro">
+            <h1 className="hero-block__title">
+              شاورما على أصولها،
+              <br className="hero-block__break" /> بطريقتك إنت.
+            </h1>
+            <p className="hero-block__lead">خصّص طلبك بالإضافات والملاحظات، وطلبك بيوصل المطعم على واتساب بثواني.</p>
+          </div>
+          <div className="hero-block__bar">
+            <form className="search" role="search" onSubmit={handleSearch}>
+              <Search size={20} aria-hidden />
+              <input
+                type="search"
+                aria-label="ابحث في المنيو"
+                placeholder="شو بدك تاكل اليوم؟ شاورما، باشكا، أرز…"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </form>
+            <OrderTypeToggle value={orderType} onChange={setOrderType} />
+            <div className="hero-block__bar-status">{statusPill}</div>
+            <Link to="/menu" className="btn btn--dark hero-block__cta">
+              اطلب الآن
+              <ArrowLeft size={18} aria-hidden />
+            </Link>
+          </div>
         </div>
-        {/* Wide screens only (hidden by CSS on phones; lazy so phones never download it). */}
-        <img className="hero-block__photo" src={heroImg} alt="ساندويش شاورما" width={560} height={560} loading="lazy" />
       </section>
 
       <section className="section" aria-labelledby="cats-title">
