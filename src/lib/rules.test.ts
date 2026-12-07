@@ -23,7 +23,14 @@ describe('isOpenAt', () => {
   })
 })
 
-const valid: CustomerDetails = { name: 'محمد', phone: '059 123 4567', address: 'الحي، الشارع 5', timing: 'asap', scheduledTime: '', payment: 'cash' }
+const valid: CustomerDetails = {
+  name: 'محمد',
+  phone: '059 123 4567',
+  address: 'الحي، الشارع 5',
+  timing: 'asap',
+  scheduledTime: '',
+  payment: 'cash',
+}
 
 describe('validateCustomer', () => {
   it('accepts complete details', () => {
@@ -52,13 +59,26 @@ describe('validateCustomer', () => {
 describe('buildOrder', () => {
   it('freezes the cart into an order with totals', () => {
     const order = buildOrder(
-      [{ lineId: 'a', productId: 'shawarma-chicken', quantity: 2, selection: { options: { bread: 'pita' }, addonIds: ['drink'], removals: [], note: '' } }],
+      [
+        {
+          lineId: 'a',
+          productId: 'shawarma-chicken',
+          quantity: 2,
+          selection: { options: { bread: 'pita' }, addonIds: ['drink'], removals: [], note: '' },
+        },
+      ],
       'pickup',
       { ...valid, name: '  محمد  ', address: 'should be dropped' },
       1001,
       new Date('2026-12-07T18:00:00Z'),
     )
-    expect(order).toMatchObject({ number: 1001, subtotal: 42, deliveryFee: 0, total: 42, createdAt: '2026-12-07T18:00:00.000Z' })
+    expect(order).toMatchObject({
+      number: 1001,
+      subtotal: 42,
+      deliveryFee: 0,
+      total: 42,
+      createdAt: '2026-12-07T18:00:00.000Z',
+    })
     expect(order.customer.name).toBe('محمد')
     expect(order.customer.address).toBe('')
     expect(order.lines[0]).toMatchObject({ name: 'شاورما دجاج', unitPrice: 21, addons: ['مشروب'] })

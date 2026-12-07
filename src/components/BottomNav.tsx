@@ -21,7 +21,12 @@ export function BottomNav() {
   return (
     <nav className="bottom-nav" aria-label="التنقل الرئيسي">
       {ITEMS.map(({ to, label, icon: Icon, end }) => (
-        <NavLink key={to} to={to} end={end} className={({ isActive }) => `bottom-nav__item${isActive ? ' is-active' : ''}`}>
+        <NavLink
+          key={to}
+          to={to}
+          end={end}
+          className={({ isActive }) => `bottom-nav__item${isActive ? ' is-active' : ''}`}
+        >
           <span className="bottom-nav__icon">
             <Icon size={21} aria-hidden />
             {to === '/cart' && totals.itemCount > 0 && (

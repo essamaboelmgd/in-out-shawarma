@@ -36,7 +36,9 @@
     border-radius: var(--radius-pill);
     font-weight: 600;
     color: var(--color-muted);
-    transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    transition:
+      background-color var(--duration-fast) ease,
+      color var(--duration-fast) ease;
   }
 
   .top-nav__link:hover {
@@ -100,7 +102,9 @@
   border-radius: var(--radius-pill);
   background: var(--color-yellow);
   color: var(--color-ink);
-  box-shadow: 0 10px 28px rgb(20 20 20 / 0.28), 0 0 0 3px var(--color-ink);
+  box-shadow:
+    0 10px 28px rgb(20 20 20 / 0.28),
+    0 0 0 3px var(--color-ink);
   animation: fab-pop 520ms var(--ease-out);
 }
 

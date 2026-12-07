@@ -8,7 +8,10 @@ const MAX_SAVED_ORDERS = 20
 const FIRST_ORDER_NUMBER = 1001
 
 function isOrderList(value: unknown): value is Order[] {
-  return Array.isArray(value) && value.every((o) => typeof o?.id === 'string' && typeof o.number === 'number' && Array.isArray(o.lines))
+  return (
+    Array.isArray(value) &&
+    value.every((o) => typeof o?.id === 'string' && typeof o.number === 'number' && Array.isArray(o.lines))
+  )
 }
 
 export function loadOrders(): Order[] {
@@ -32,7 +35,11 @@ export function buildOrder(
     number,
     createdAt: now.toISOString(),
     orderType,
-    customer: { ...customer, name: customer.name.trim(), address: orderType === 'delivery' ? customer.address.trim() : '' },
+    customer: {
+      ...customer,
+      name: customer.name.trim(),
+      address: orderType === 'delivery' ? customer.address.trim() : '',
+    },
     lines: lines.map(snapshotLine).filter((l) => l !== null),
     subtotal: totals.subtotal,
     deliveryFee: totals.deliveryFee,
@@ -49,7 +56,14 @@ export function placeOrder(lines: CartLine[], orderType: OrderType, customer: Cu
   return order
 }
 
-const EMPTY_CUSTOMER: CustomerDetails = { name: '', phone: '', address: '', timing: 'asap', scheduledTime: '', payment: 'cash' }
+const EMPTY_CUSTOMER: CustomerDetails = {
+  name: '',
+  phone: '',
+  address: '',
+  timing: 'asap',
+  scheduledTime: '',
+  payment: 'cash',
+}
 
 function isCustomer(value: unknown): value is CustomerDetails {
   const v = value as Partial<CustomerDetails> | null
@@ -62,5 +76,10 @@ export function loadCustomer(): CustomerDetails {
 }
 
 export function saveCustomer(details: CustomerDetails): void {
-  writeJson(CUSTOMER_KEY, { name: details.name, phone: details.phone, address: details.address, payment: details.payment })
+  writeJson(CUSTOMER_KEY, {
+    name: details.name,
+    phone: details.phone,
+    address: details.address,
+    payment: details.payment,
+  })
 }

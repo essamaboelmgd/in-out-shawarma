@@ -7,9 +7,24 @@ const order: Order = {
   number: 1024,
   createdAt: '2026-12-07T18:00:00.000Z',
   orderType: 'delivery',
-  customer: { name: 'محمد', phone: '0591234567', address: 'الحي، الشارع 5', timing: 'asap', scheduledTime: '', payment: 'cash' },
+  customer: {
+    name: 'محمد',
+    phone: '0591234567',
+    address: 'الحي، الشارع 5',
+    timing: 'asap',
+    scheduledTime: '',
+    payment: 'cash',
+  },
   lines: [
-    { name: 'شاورما عجل', quantity: 2, unitPrice: 23, options: ['بيتا'], addons: ['موتزريلا', 'ثومية'], removals: ['بصل'], note: 'الخبز مقرمش' },
+    {
+      name: 'شاورما عجل',
+      quantity: 2,
+      unitPrice: 23,
+      options: ['بيتا'],
+      addons: ['موتزريلا', 'ثومية'],
+      removals: ['بصل'],
+      note: 'الخبز مقرمش',
+    },
     { name: 'باشكا تركي', quantity: 1, unitPrice: 25, options: ['دجاج'], addons: [], removals: [], note: '' },
   ],
   subtotal: 71,
@@ -48,7 +63,10 @@ describe('buildOrderMessage', () => {
   })
 
   it('shows a scheduled time', () => {
-    const later = buildOrderMessage({ ...order, customer: { ...order.customer, timing: 'scheduled', scheduledTime: '20:30' } })
+    const later = buildOrderMessage({
+      ...order,
+      customer: { ...order.customer, timing: 'scheduled', scheduledTime: '20:30' },
+    })
     expect(later).toContain('الوقت: 20:30')
   })
 })

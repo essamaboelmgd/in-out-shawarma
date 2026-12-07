@@ -36,7 +36,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     () => ({
       ...state,
       totals: cartTotals(state.lines, state.orderType === 'delivery'),
-      addItem: (productId, selection, quantity) => dispatch({ type: 'add', lineId: makeId(), productId, selection, quantity }),
+      addItem: (productId, selection, quantity) =>
+        dispatch({ type: 'add', lineId: makeId(), productId, selection, quantity }),
       updateItem: (lineId, selection, quantity) => dispatch({ type: 'update', lineId, selection, quantity }),
       setQuantity: (lineId, quantity) => dispatch({ type: 'setQuantity', lineId, quantity }),
       removeItem: (lineId) => dispatch({ type: 'remove', lineId }),

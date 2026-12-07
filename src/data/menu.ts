@@ -71,7 +71,13 @@ const BASHKA_MEAT: OptionGroup = {
   ],
 }
 
-function shawarma(id: string, name: string, meat: string, prices: [number, number, number], extra: Partial<Product> = {}): Product {
+function shawarma(
+  id: string,
+  name: string,
+  meat: string,
+  prices: [number, number, number],
+  extra: Partial<Product> = {},
+): Product {
   return {
     id,
     categoryId: 'shawarma',
@@ -87,7 +93,13 @@ function shawarma(id: string, name: string, meat: string, prices: [number, numbe
   }
 }
 
-function bashka(id: string, name: string, description: string, removables: string[], extra: Partial<Product> = {}): Product {
+function bashka(
+  id: string,
+  name: string,
+  description: string,
+  removables: string[],
+  extra: Partial<Product> = {},
+): Product {
   return {
     id,
     categoryId: 'bashka',
@@ -104,7 +116,12 @@ function bashka(id: string, name: string, description: string, removables: strin
   }
 }
 
-function arabi(id: string, name: string, prices: [number, number, number, number], extra: Partial<Product> = {}): Product {
+function arabi(
+  id: string,
+  name: string,
+  prices: [number, number, number, number],
+  extra: Partial<Product> = {},
+): Product {
   return {
     id,
     categoryId: 'arabi',
@@ -126,9 +143,22 @@ export const PRODUCTS: Product[] = [
   shawarma('shawarma-chicken', 'شاورما دجاج', 'دجاج', [16, 20, 24], { popular: true }),
   shawarma('shawarma-turkey', 'شاورما حبش', 'حبش', [19, 23, 27]),
 
-  bashka('bashka-turkish', 'باشكا تركي', 'خبزة الباشكا، سويت شيلي صوص، مايونيز، بندورة، خس، مخلل، جبنة شيدر، جبنة موتزريلا.', ['مايونيز', 'بندورة', 'خس', 'مخلل'], { popular: true }),
-  bashka('bashka-mexican', 'باشكا مكسيكي', 'خبزة الباشكا، مكسيكانو صوص، هالبينو، خس، بندورة، جبنة شيدر، جبنة موتزريلا.', ['هالبينو', 'خس', 'بندورة']),
-  bashka('bashka-italian', 'باشكا ايطالي', 'خبزة الباشكا، وايت صوص، جبنة شيدر، جبنة موتزريلا، زيتون أسود.', ['زيتون أسود']),
+  bashka(
+    'bashka-turkish',
+    'باشكا تركي',
+    'خبزة الباشكا، سويت شيلي صوص، مايونيز، بندورة، خس، مخلل، جبنة شيدر، جبنة موتزريلا.',
+    ['مايونيز', 'بندورة', 'خس', 'مخلل'],
+    { popular: true },
+  ),
+  bashka(
+    'bashka-mexican',
+    'باشكا مكسيكي',
+    'خبزة الباشكا، مكسيكانو صوص، هالبينو، خس، بندورة، جبنة شيدر، جبنة موتزريلا.',
+    ['هالبينو', 'خس', 'بندورة'],
+  ),
+  bashka('bashka-italian', 'باشكا ايطالي', 'خبزة الباشكا، وايت صوص، جبنة شيدر، جبنة موتزريلا، زيتون أسود.', [
+    'زيتون أسود',
+  ]),
 
   {
     id: 'schnitzel-baguette',

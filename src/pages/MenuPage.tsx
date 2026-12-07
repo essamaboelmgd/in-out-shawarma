@@ -33,7 +33,10 @@ export function MenuPage() {
   }
 
   const sections = CATEGORIES.filter((c) => !activeCat || c.id === activeCat)
-    .map((c) => ({ category: c, products: PRODUCTS.filter((p) => p.categoryId === c.id && productMatches(p, query, c.name)) }))
+    .map((c) => ({
+      category: c,
+      products: PRODUCTS.filter((p) => p.categoryId === c.id && productMatches(p, query, c.name)),
+    }))
     .filter((s) => s.products.length > 0)
 
   return (

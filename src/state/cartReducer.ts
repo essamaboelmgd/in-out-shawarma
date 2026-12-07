@@ -40,7 +40,12 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
           ),
         }
       }
-      const line: CartLine = { lineId: action.lineId, productId: action.productId, quantity, selection: action.selection }
+      const line: CartLine = {
+        lineId: action.lineId,
+        productId: action.productId,
+        quantity,
+        selection: action.selection,
+      }
       return { ...state, lines: [...state.lines, line] }
     }
     case 'update': {
@@ -48,7 +53,9 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
       if (quantity === 0) return withoutLine(state, action.lineId)
       return {
         ...state,
-        lines: state.lines.map((l) => (l.lineId === action.lineId ? { ...l, selection: action.selection, quantity } : l)),
+        lines: state.lines.map((l) =>
+          l.lineId === action.lineId ? { ...l, selection: action.selection, quantity } : l,
+        ),
       }
     }
     case 'setQuantity': {

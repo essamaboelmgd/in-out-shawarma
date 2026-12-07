@@ -20,7 +20,12 @@ export function TopNav() {
         <Logo />
         <nav className="top-nav__links" aria-label="التنقل الرئيسي">
           {LINKS.map(({ to, label, end }) => (
-            <NavLink key={to} to={to} end={end} className={({ isActive }) => `top-nav__link${isActive ? ' is-active' : ''}`}>
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) => `top-nav__link${isActive ? ' is-active' : ''}`}
+            >
               {label}
             </NavLink>
           ))}

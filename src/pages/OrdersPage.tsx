@@ -28,7 +28,8 @@ export function OrdersPage() {
                 <span className="order-row__info">
                   <strong>طلب #{o.number}</strong>
                   <span>
-                    {dateFormat.format(new Date(o.createdAt))} · {formatItemCount(o.lines.reduce((n, l) => n + l.quantity, 0))}
+                    {dateFormat.format(new Date(o.createdAt))} ·{' '}
+                    {formatItemCount(o.lines.reduce((n, l) => n + l.quantity, 0))}
                   </span>
                 </span>
                 <span className="order-row__total">{formatPrice(o.total)}</span>

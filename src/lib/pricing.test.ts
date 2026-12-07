@@ -51,7 +51,12 @@ describe('cartTotals', () => {
   ]
 
   it('adds the delivery fee only for delivery orders', () => {
-    expect(cartTotals(lines, true)).toEqual({ itemCount: 3, subtotal: 44 + 25, deliveryFee: RESTAURANT.deliveryFee, total: 69 + RESTAURANT.deliveryFee })
+    expect(cartTotals(lines, true)).toEqual({
+      itemCount: 3,
+      subtotal: 44 + 25,
+      deliveryFee: RESTAURANT.deliveryFee,
+      total: 69 + RESTAURANT.deliveryFee,
+    })
     expect(cartTotals(lines, false).total).toBe(69)
   })
 
