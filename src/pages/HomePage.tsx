@@ -32,7 +32,7 @@ export function HomePage() {
       <section className="hero-block">
         <div className="hero-block__content">
           <div className="hero-block__top">
-            <Logo />
+            <Logo size="lg" />
             <span className={`status-pill${isOpen ? '' : ' is-closed'}`}>
               <Clock size={14} aria-hidden />
               {isOpen ? `مفتوح · لحد ${RESTAURANT.closeTime}` : `مسكّر · بنفتح ${RESTAURANT.openTime}`}
@@ -102,15 +102,6 @@ export function HomePage() {
           ))}
         </div>
       </section>
-
-      <footer className="site-footer">
-        <p>
-          {RESTAURANT.nameAr} · {RESTAURANT.name}
-        </p>
-        <p>
-          ساعات العمل يومياً من {RESTAURANT.openTime} لحد {RESTAURANT.closeTime}
-        </p>
-      </footer>
     </main>
   )
 }

@@ -95,11 +95,11 @@ ul {
 }
 
 @media (max-width: 767px) {
-  .app--with-nav .page {
+  .app--with-nav .site-footer {
     padding-bottom: calc(var(--nav-height) + 48px);
   }
 
-  .app--with-fab .page {
+  .app--with-fab .site-footer {
     padding-bottom: calc(var(--nav-height) + 120px);
   }
 }
@@ -111,8 +111,8 @@ ul {
     padding-bottom: 64px;
   }
 
-  .app--with-fab .page {
-    padding-bottom: 120px;
+  .app--with-fab .site-footer {
+    padding-bottom: 110px;
   }
 
   .page--with-cta {
@@ -186,7 +186,9 @@ ul {
   border-radius: var(--radius-pill);
   font-weight: 700;
   font-size: var(--text-base);
-  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  transition:
+    transform var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
 }
 
 .btn:active {

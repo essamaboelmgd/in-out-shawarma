@@ -5,6 +5,7 @@ import { ToastProvider } from './state/ToastContext'
 import { BottomNav } from './components/BottomNav'
 import { TopNav } from './components/TopNav'
 import { CartFab } from './components/CartFab'
+import { SiteFooter } from './components/SiteFooter'
 import { ProductSheetController } from './components/product-sheet/ProductSheetController'
 import { HomePage } from './pages/HomePage'
 import { MenuPage } from './pages/MenuPage'
@@ -47,6 +48,7 @@ function Shell() {
           }
         />
       </Routes>
+      {showNav && <SiteFooter />}
       {showNav && <BottomNav />}
       {showFab && <CartFab />}
       <ProductSheetController />
