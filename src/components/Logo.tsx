@@ -1,16 +1,17 @@
 import { Link } from 'react-router-dom'
 import { RESTAURANT } from '../config'
+import logoDark from '../assets/images/logo-dark.png'
 
-export function Logo() {
+type Props = {
+  /** md: header bar; lg: home hero on phones. */
+  size?: 'md' | 'lg'
+}
+
+/** The restaurant's own logo (line drawing of the shawarma skewer with the wordmark). */
+export function Logo({ size = 'md' }: Props) {
   return (
-    <Link to="/" className="logo" aria-label={`${RESTAURANT.name} — الرئيسية`}>
-      <span className="logo__mark" aria-hidden>
-        IO
-      </span>
-      <span className="logo__text">
-        <span className="logo__name">IN OUT</span>
-        <span className="logo__sub">{RESTAURANT.nameAr}</span>
-      </span>
+    <Link to="/" className={`logo logo--${size}`} aria-label={`${RESTAURANT.name} — ${RESTAURANT.nameAr} — الرئيسية`}>
+      <img src={logoDark} alt="" width={301} height={360} />
     </Link>
   )
 }
