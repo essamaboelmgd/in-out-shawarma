@@ -1,0 +1,264 @@
+/* ---------- Product customisation bottom sheet ---------- */
+.sheet-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(20 20 20 / 0.5);
+  animation: fade-in var(--duration-normal) ease;
+  cursor: default;
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-height: calc(92dvh / var(--zoom));
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border-radius: 30px 30px 0 0;
+  outline: none;
+  animation: sheet-up 380ms var(--ease-out);
+}
+
+.sheet__scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-3) var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sheet__handle {
+  align-self: center;
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: #d9cfbe;
+}
+
+.sheet__product {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.sheet__photo {
+  width: 104px;
+  height: 104px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-card);
+}
+
+.sheet__intro {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sheet__intro h2 {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+.sheet__intro p {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.sheet__includes {
+  color: var(--color-green) !important;
+  font-weight: 600;
+}
+
+.sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sheet-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sheet-section__head h3 {
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.sheet-section__hint {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.sheet-section__hint--required {
+  color: var(--color-red);
+}
+
+.choice-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: var(--space-2);
+}
+
+.choice-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.choice-tile:active {
+  transform: scale(0.97);
+}
+
+.choice-tile__label {
+  font-weight: 700;
+}
+
+.choice-tile__price {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.choice-tile.is-active {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+
+.choice-tile.is-active .choice-tile__price {
+  color: var(--color-yellow);
+}
+
+.note-field {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.note-field:focus-within {
+  border-color: var(--color-ink);
+}
+
+.note-field svg {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.note-field textarea {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: var(--color-ink);
+  line-height: 1.7;
+}
+
+.note-field textarea::placeholder {
+  color: var(--color-faint);
+}
+
+.note-count {
+  font-size: var(--text-xs);
+  color: var(--color-faint);
+  text-align: end;
+  margin-top: -6px;
+}
+
+.sheet__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5) max(var(--space-5), env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  box-shadow: var(--shadow-up);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Tablets and up: centred dialog instead of a bottom sheet ---------- */
+@media (min-width: 768px) {
+  .sheet-layer {
+    align-items: center;
+    padding: var(--space-6);
+  }
+
+  .sheet {
+    width: min(100%, 640px);
+    max-height: calc(88dvh / var(--zoom));
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgb(20 20 20 / 0.35);
+    animation: dialog-in 260ms var(--ease-out);
+  }
+
+  .sheet__handle {
+    display: none;
+  }
+
+  .sheet__scroll {
+    padding: var(--space-6) var(--space-8) var(--space-6);
+    gap: var(--space-6);
+  }
+
+  .sheet__photo {
+    width: 132px;
+    height: 132px;
+  }
+
+  .sheet__footer {
+    padding: var(--space-4) var(--space-8);
+  }
+
+  .choice-tile:hover,
+  .chip:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
