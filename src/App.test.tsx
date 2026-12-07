@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
 import App from './App'
 
 const savedCart = {
@@ -45,5 +45,33 @@ describe('checkout details', () => {
     for (const label of ['الاسم', 'رقم الجوال', 'العنوان']) {
       expect(screen.getByLabelText(new RegExp(label))).toHaveAttribute('aria-required', 'true')
     }
+  })
+})
+
+describe('confirming the order', () => {
+  function fillAndConfirm() {
+    renderAt('/cart')
+    fireEvent.change(screen.getByLabelText(/الاسم/), { target: { value: 'أحمد' } })
+    fireEvent.change(screen.getByLabelText(/رقم الجوال/), { target: { value: '0591234567' } })
+    fireEvent.change(screen.getByLabelText(/العنوان/), { target: { value: 'غزة، شارع الجلاء' } })
+    fireEvent.click(screen.getByRole('button', { name: /أكّد الطلب/ }))
+  }
+
+  it('opens WhatsApp with the order straight away and shows the success page', () => {
+    const open = vi.spyOn(window, 'open').mockReturnValue({} as Window)
+    fillAndConfirm()
+    expect(open).toHaveBeenCalledTimes(1)
+    expect(String(open.mock.calls[0][0])).toMatch(/^https:\/\/wa\.me\/970594934134\?text=/)
+    expect(screen.getByText(/فتحنا لك واتساب/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /أرسل الطلب عبر واتساب/ })).toBeInTheDocument()
+    open.mockRestore()
+  })
+
+  it('keeps the WhatsApp button as the way to send when the browser blocks the new tab', () => {
+    const open = vi.spyOn(window, 'open').mockReturnValue(null)
+    fillAndConfirm()
+    expect(screen.getByText(/اضغط على زر واتساب/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /أرسل الطلب عبر واتساب/ })).toBeInTheDocument()
+    open.mockRestore()
   })
 })

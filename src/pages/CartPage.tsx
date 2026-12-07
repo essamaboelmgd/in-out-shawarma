@@ -7,6 +7,7 @@ import { useProductSheet } from '../hooks/useProductSheet'
 import { formatItemCount, formatPrice } from '../lib/pricing'
 import { loadCustomer, placeOrder, saveCustomer } from '../lib/orders'
 import { validateCustomer, type FieldErrors } from '../lib/validation'
+import { whatsappUrl } from '../lib/whatsapp'
 import { CartItemCard } from '../components/CartItemCard'
 import { CheckoutForm } from '../components/CheckoutForm'
 import { OrderTypeToggle } from '../components/OrderTypeToggle'
@@ -45,7 +46,12 @@ export function CartPage() {
     const order = placeOrder(lines, orderType, customer)
     saveCustomer(customer)
     cart.clear()
-    navigate(`/order/${order.id}`, { replace: true })
+    // Opened inside the click so browsers allow it; the success page keeps a button in case it was blocked.
+    // ("noopener" would make window.open return null even on success, so the opener link is cut by hand.)
+    const whatsappTab = window.open(whatsappUrl(order), '_blank')
+    if (whatsappTab) whatsappTab.opener = null
+    const whatsappOpened = whatsappTab !== null
+    navigate(`/order/${order.id}`, { replace: true, state: { whatsappOpened } })
   }
 
   if (lines.length === 0) {

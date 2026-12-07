@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { Check, Clock, MessageCircle } from 'lucide-react'
 import { findOrder } from '../lib/orders'
 import { formatPrice } from '../lib/pricing'
@@ -10,6 +10,8 @@ const PAYMENT_LABEL = { cash: 'كاش عند الاستلام', card: 'بطاق�
 export function OrderPage() {
   const { id = '' } = useParams()
   const order = findOrder(id)
+  const { state } = useLocation()
+  const whatsappOpened = (state as { whatsappOpened?: boolean } | null)?.whatsappOpened === true
 
   if (!order) {
     return (
@@ -34,7 +36,11 @@ export function OrderPage() {
         </span>
       </div>
       <h1 className="success-title">طلبك جاهز!</h1>
-      <p className="success-text">اضغط على زر واتساب ليوصل طلبك للمطعم مباشرة، ورح نتواصل معك للتأكيد.</p>
+      <p className="success-text">
+        {whatsappOpened
+          ? 'فتحنا لك واتساب والطلب مكتوب جاهز، بس اضغط إرسال. إذا ما انفتح واتساب، اضغط على الزر تحت.'
+          : 'اضغط على زر واتساب ليوصل طلبك للمطعم مباشرة، ورح نتواصل معك للتأكيد.'}
+      </p>
       <div className="pill-row">
         <span className="pill pill--dark">طلب رقم #{order.number}</span>
         {order.orderType === 'delivery' && (
