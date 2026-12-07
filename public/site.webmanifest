@@ -1,0 +1,17 @@
+{
+  "name": "ان اوت شاورما | IN OUT Shawarma",
+  "short_name": "ان اوت",
+  "description": "اطلب شاورما، باشكا، شنيتسل وبوكسات أونلاين من ان اوت شاورما.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFC21A",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -12,6 +12,7 @@ import { MenuPage } from './pages/MenuPage'
 import { CartPage } from './pages/CartPage'
 import { OrderPage } from './pages/OrderPage'
 import { OrdersPage } from './pages/OrdersPage'
+import { usePageMeta } from './hooks/usePageMeta'
 
 /** Pages with their own sticky button at the bottom hide the phone nav bar and the floating cart button. */
 const NAV_HIDDEN_PREFIXES = ['/cart', '/order/']
@@ -19,6 +20,7 @@ const NAV_HIDDEN_PREFIXES = ['/cart', '/order/']
 function Shell() {
   const { pathname } = useLocation()
   const { totals } = useCart()
+  usePageMeta(pathname)
   const showNav = !NAV_HIDDEN_PREFIXES.some((p) => pathname.startsWith(p))
   const showFab = showNav && totals.itemCount > 0
   // A new page starts at the top (query changes such as ?item= keep the scroll position).
