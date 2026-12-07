@@ -1,4 +1,4 @@
-import { Clock, MessageCircle, Phone } from 'lucide-react'
+import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { RESTAURANT } from '../config'
 import logoLight from '../assets/images/logo-light.png'
 
@@ -40,6 +40,7 @@ const SOCIAL_LINKS = [
 /** Contact details, opening hours and social links, shown at the bottom of browsing pages. */
 export function SiteFooter() {
   const year = new Date().getFullYear()
+  const fullAddress = [RESTAURANT.address.text, RESTAURANT.address.city].filter(Boolean).join('، ')
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
@@ -71,6 +72,21 @@ export function SiteFooter() {
               <span>راسلنا على واتساب</span>
             </a>
           </li>
+          {RESTAURANT.address.text && (
+            <li>
+              {RESTAURANT.address.mapUrl ? (
+                <a href={RESTAURANT.address.mapUrl} target="_blank" rel="noopener noreferrer">
+                  <MapPin size={18} aria-hidden />
+                  <span>{fullAddress}</span>
+                </a>
+              ) : (
+                <>
+                  <MapPin size={18} aria-hidden />
+                  <span>{fullAddress}</span>
+                </>
+              )}
+            </li>
+          )}
           <li>
             <Clock size={18} aria-hidden />
             <span>

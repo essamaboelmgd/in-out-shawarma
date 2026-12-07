@@ -2,7 +2,7 @@
  * Search-engine texts for each page. Shared by the app (per-page head tags)
  * and the build plugin (index.html, sitemap.xml, robots.txt), so it must not import images or React.
  */
-import { RESTAURANT } from './config'
+import { RESTAURANT, type Restaurant } from './config'
 
 export const SITE_TITLE = `${RESTAURANT.nameAr} | ${RESTAURANT.name} — شاورما وباشكا وتوصيل`
 
@@ -71,47 +71,54 @@ export function normalizeSiteUrl(url: string): string {
 }
 
 /** schema.org Restaurant + WebSite data (rich results and the search box in Google). */
-export function restaurantStructuredData(siteUrl: string) {
+export function restaurantStructuredData(siteUrl: string, restaurant: Restaurant = RESTAURANT) {
   const url = normalizeSiteUrl(siteUrl)
+  const { address } = restaurant
   return [
     {
       '@context': 'https://schema.org',
       '@type': 'FastFoodRestaurant',
       '@id': `${url}/#restaurant`,
-      name: RESTAURANT.name,
-      alternateName: [RESTAURANT.nameAr, 'In Out Shawerma', 'ان اوت'],
-      slogan: RESTAURANT.slogan,
+      name: restaurant.name,
+      alternateName: [restaurant.nameAr, 'In Out Shawerma', 'ان اوت'],
+      slogan: restaurant.slogan,
       description: DEFAULT_DESCRIPTION,
       url: `${url}/`,
       logo: `${url}/logo.png`,
       image: [`${url}/og-image.jpg`, `${url}/logo.png`],
-      telephone: RESTAURANT.phone.international,
+      telephone: restaurant.phone.international,
       servesCuisine: ['شاورما', 'Shawarma', 'Middle Eastern', 'Fast food'],
       priceRange: '₪₪',
       currenciesAccepted: 'ILS',
       acceptsReservations: false,
       hasMenu: `${url}${PAGES.menu.path}`,
-      address: { '@type': 'PostalAddress', addressCountry: 'PS' },
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'PS',
+        ...(address.text && { streetAddress: address.text }),
+        ...(address.city && { addressLocality: address.city }),
+      },
+      ...(address.mapUrl && { hasMap: address.mapUrl }),
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: RESTAURANT.openTime,
-        closes: RESTAURANT.closeTime,
+        opens: restaurant.openTime,
+        closes: restaurant.closeTime,
       },
       contactPoint: {
         '@type': 'ContactPoint',
-        telephone: RESTAURANT.phone.international,
+        telephone: restaurant.phone.international,
         contactType: 'customer service',
         availableLanguage: ['Arabic'],
       },
-      sameAs: Object.values(RESTAURANT.social),
+      sameAs: Object.values(restaurant.social),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': `${url}/#website`,
-      name: RESTAURANT.name,
-      alternateName: RESTAURANT.nameAr,
+      name: restaurant.name,
+      alternateName: restaurant.nameAr,
       url: `${url}/`,
       inLanguage: 'ar',
       publisher: { '@id': `${url}/#restaurant` },

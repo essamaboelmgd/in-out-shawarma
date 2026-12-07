@@ -3,3 +3,8 @@ dist
 *.local
 coverage
 *.tsbuildinfo
+
+# Local settings (copy .env.example to .env)
+.env
+.env.*
+!.env.example

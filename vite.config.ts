@@ -9,6 +9,7 @@ import {
   normalizeSiteUrl,
   restaurantStructuredData,
 } from './src/seo'
+import { buildRestaurant, type Restaurant } from './src/config'
 
 /** Used when VITE_SITE_URL is not set. TODO: replace with the real domain once it is bought. */
 const FALLBACK_SITE_URL = 'https://inoutshawarma.com'
@@ -46,13 +47,13 @@ function escapeHtml(text: string): string {
  * Fills the SEO placeholders in index.html (site URL, title, description, JSON-LD)
  * and writes robots.txt and sitemap.xml, all from one site URL.
  */
-function seoPlugin(siteUrl: string): Plugin {
+function seoPlugin(siteUrl: string, restaurant: Restaurant): Plugin {
   const files: Record<string, { type: string; body: string }> = {
     '/robots.txt': { type: 'text/plain', body: robotsTxt(siteUrl) },
     '/sitemap.xml': { type: 'application/xml', body: sitemapXml(siteUrl) },
   }
   // "<" is escaped so the JSON can never close the script tag early.
-  const jsonLd = JSON.stringify(restaurantStructuredData(siteUrl)).replace(/</g, '\\u003c')
+  const jsonLd = JSON.stringify(restaurantStructuredData(siteUrl, restaurant)).replace(/</g, '\\u003c')
 
   return {
     name: 'inout-seo',
@@ -62,6 +63,8 @@ function seoPlugin(siteUrl: string): Plugin {
         .replaceAll('%SITE_TITLE%', escapeHtml(SITE_TITLE))
         .replaceAll('%SITE_DESCRIPTION%', escapeHtml(DEFAULT_DESCRIPTION))
         .replaceAll('%SITE_KEYWORDS%', escapeHtml(KEYWORDS))
+        .replaceAll('%PHONE_DISPLAY%', restaurant.phone.display)
+        .replaceAll('%WHATSAPP%', restaurant.whatsappNumber)
         .replace('<!-- %STRUCTURED_DATA% -->', `<script type="application/ld+json">${jsonLd}</script>`)
     },
     configureServer(server) {
@@ -85,7 +88,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', 'VITE_')
   const siteUrl = normalizeSiteUrl(env.VITE_SITE_URL || FALLBACK_SITE_URL)
   return {
-    plugins: [react(), seoPlugin(siteUrl)],
+    plugins: [react(), seoPlugin(siteUrl, buildRestaurant(env))],
     define: { 'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl) },
     test: {
       environment: 'jsdom',
